@@ -4,10 +4,6 @@ classDiagram
     class PaymentMethodFactory {
         +create(type) PaymentMethod
     }
-    class PaymentMethod {
-        <<interface>>
-        +charge(amountCents)
-    }
     class PixPayment {
         +charge(amountCents)
     }
@@ -17,13 +13,15 @@ classDiagram
     class CardPayment {
         +charge(amountCents)
     }
+    class PaymentMethod {
+        <<interface>>
+        +charge(amountCents)
+    }
     Client --> PaymentMethodFactory : uses
-    Client --> PaymentMethod : uses
-    PaymentMethodFactory ..> PaymentMethod : creates
-    PaymentMethodFactory ..> PixPayment : instantiates
-    PaymentMethodFactory ..> BoletoPayment : instantiates
-    PaymentMethodFactory ..> CardPayment : instantiates
-    PaymentMethod <|.. PixPayment
-    PaymentMethod <|.. BoletoPayment
-    PaymentMethod <|.. CardPayment
+    PaymentMethodFactory ..> PixPayment : creates
+    PaymentMethodFactory ..> BoletoPayment : creates
+    PaymentMethodFactory ..> CardPayment : creates
+    PixPayment ..|> PaymentMethod : implements
+    BoletoPayment ..|> PaymentMethod : implements
+    CardPayment ..|> PaymentMethod : implements
 ```

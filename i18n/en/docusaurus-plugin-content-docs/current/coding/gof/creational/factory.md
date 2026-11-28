@@ -63,7 +63,7 @@ The decision logic is usually a `switch`/`if` or a registry map (type → constr
 
 <Diagram />
 
-The `Client` requests an object from the `PaymentMethodFactory`, specifying the desired type; the factory decides which concrete class (`PixPayment`, `BoletoPayment` or `CardPayment`) to instantiate and returns it as a `PaymentMethod`. The client works only with the interface.
+The `Client` requests an object from the `PaymentMethodFactory`, specifying the desired type; the factory decides which concrete class (`PixPayment`, `BoletoPayment` or `CardPayment`) to instantiate and returns it as a `PaymentMethod`. The solid line (**uses**) is the client's only dependency; the dashed arrows (**creates**) show the classes the factory instantiates, and the dashed lines with a hollow triangle (**implements**) link each concrete class to the interface. The client works only with the interface that `create()` returns.
 
 ## Example
 
