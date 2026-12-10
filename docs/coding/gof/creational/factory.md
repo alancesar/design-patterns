@@ -63,7 +63,7 @@ A lógica de decisão normalmente é um `switch`/`if` ou um mapa de registro (ti
 
 <Diagram />
 
-O `Client` solicita um objeto à `PaymentMethodFactory` informando o tipo desejado; a fábrica decide qual classe concreta (`PixPayment`, `BoletoPayment` ou `CardPayment`) instanciar e a devolve como `PaymentMethod`. A linha contínua (**uses**) é a única dependência do cliente; as setas tracejadas (**creates**) mostram as classes que a fábrica instancia, e as linhas tracejadas com triângulo vazio (**implements**) ligam cada classe concreta à interface. O cliente trabalha apenas com a interface que `create()` devolve.
+O `Client` solicita um objeto à `PaymentMethodFactory` informando o tipo desejado; a fábrica decide qual classe concreta (`PixPayment`, `BoletoPayment` ou `CardPayment`) instanciar e a devolve como `PaymentMethod`. O cliente trabalha apenas com a interface que `create()` devolve.
 
 ## Exemplo
 
